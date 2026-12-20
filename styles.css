@@ -248,7 +248,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- motion: the hero is never a dead image ---------- */
 /* CSS branch: slow 3D turn + drifting particles when WebGL cannot run */
 .stage[data-hero-mode="css"] .bottle-fallback{
-  animation:fbTurn 26s ease-in-out infinite;
+  animation:fbTurn 13s ease-in-out infinite;
   transform-style:preserve-3d;
 }
 @keyframes fbTurn{
@@ -312,7 +312,7 @@ ul{margin:0;padding:0;list-style:none}
   .stage[data-hero-mode="css"] .bottle-fallback{animation:none}
   .fb-particles{opacity:0!important;animation:none!important}
   .stage.motion-play .bottle-svg{animation:float 9s ease-in-out infinite}
-  .stage.motion-play[data-hero-mode="css"] .bottle-fallback{animation:fbTurn 26s ease-in-out infinite}
+  .stage.motion-play[data-hero-mode="css"] .bottle-fallback{animation:fbTurn 13s ease-in-out infinite}
   .stage.motion-play .fb-particles{opacity:.75!important;animation:fbDrift 22s linear infinite!important}
 }
 

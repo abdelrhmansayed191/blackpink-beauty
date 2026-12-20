@@ -205,7 +205,7 @@
   function build(THREE) {
     var renderer, scene, camera, bottle, smoke, particles, clock;
     var running = true, visible = true, raf = 0, elapsed = 0;
-    var spin = 0.19;                    /* a full slow turn, on its own */
+    var spin = 0.38;                    /* rad/s: one clear turn about every 16s */
     var drift = true;
     var pointer = { x: 0, y: 0 }, pointerTarget = { x: 0, y: 0 };
 
