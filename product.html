@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product | Black Pink Beauty</title>
+<meta name="description" content="Black Pink Beauty — high-end makeup and perfumes. Message us on WhatsApp at 01148045666.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Black Pink Beauty">
+<meta property="og:description" content="High-end makeup and perfumes — order on WhatsApp.">
+<meta property="og:image" content="https://blackpink-beauty.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Black Pink Beauty">
+<meta name="twitter:image" content="https://blackpink-beauty.pages.dev/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23c9a24a' stroke-opacity='.55'/%3E%3Ctext x='13' y='45' font-family='Georgia,serif' font-size='32' font-weight='600' fill='%23f0dca6'%3EB%3C/text%3E%3Ctext x='33' y='45' font-family='Georgia,serif' font-size='32' font-weight='600' fill='%23c9a24a'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="site-header solid" id="header">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Black Pink Beauty — home">
+      <span class="mono" aria-hidden="true"><b>B</b><i>P</i></span>
+      <span class="word gold-text">Black Pink Beauty<span class="sub">Perfume &amp; Makeup</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#collection">Collection</a>
+      <a href="index.html#scent">Find your scent</a>
+      <a href="index.html#story">The scent story</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="pd">
+  <div class="wrap">
+    <a class="pd-back" href="index.html#collection">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg>
+      Back to the collection
+    </a>
+
+    <div id="pdBody"></div>
+
+    <div class="pd-missing" id="pdMissing" hidden>
+      <div class="eyebrow">Not found</div>
+      <h1 style="margin-top:12px">This piece is not on the site</h1>
+      <p class="pd-desc" style="margin-left:auto;margin-right:auto">It may have been renamed or sold. Message us on WhatsApp and we will tell you what is available.</p>
+      <div class="pd-actions" style="justify-content:center">
+        <a class="btn btn-gold" href="index.html#collection">Back to the collection</a>
+        <a class="btn btn-wa" id="missingWa" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-word gold-text">Black Pink Beauty</div>
+    <div class="f-links">
+      <a href="index.html#collection">Collection</a>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="f-fine">Prices and photos are updated by the store.</div>
+  </div>
+</footer>
+
+<div class="sticky-cta show" id="stickyCta">
+  <a id="barWa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
+    Order on WhatsApp <span id="barNum">01148045666</span>
+  </a>
+</div>
+
+<script src="products.js"></script>
+<script src="product.js" defer></script>
+</body>
+</html>
