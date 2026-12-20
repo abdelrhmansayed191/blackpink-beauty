@@ -1,26 +1,26 @@
 /* ------------------------------------------------------------------
-   بيانات المنتجات — الملف الوحيد اللي بيتعدّل لما نضيف منتجات.
+   Product data — the only file to edit when products are added.
    ------------------------------------------------------------------
-   أقسام المتجر (تظهر كأزرار فوق):
-     perfume    = عطور · PERFUME
-     sheglam    = شيجلام · SHEGLAM
-     revolution = ريفولوشن · Revolution
+   Categories (rendered as the chips above the grid):
+     perfume    = Perfume
+     sheglam    = Sheglam
+     revolution = Revolution
 
-   كل منتج: { cat, name, price, img }
+   Each product: { cat, name, price, img }
      cat   : perfume | sheglam | revolution
-     name  : اسم المنتج كما هو مكتوب في المتجر
-     price : السعر بالجنيه، مثال "450 ج"  (سيبها "" لو مش عايز تعرض سعر)
-     img   : مسار الصورة داخل الريبو، مثال "img/perfume-1.jpg"
+     name  : the product name exactly as the store writes it
+     price : price in EGP, e.g. "450 EGP"  ("" hides the price line)
+     img   : image path inside the repo, e.g. "img/perfume-1.jpg"
 
-   مثال:
-     { cat: "perfume", name: "عطر ...", price: "450 ج", img: "img/perfume-1.jpg" }
+   Example:
+     { cat: "perfume", name: "Product name", price: "450 EGP", img: "img/perfume-1.jpg" }
    ------------------------------------------------------------------ */
 
 window.BP_PRODUCTS = [];
 
 window.BP_CATS = [
-  { id: "all",        label: "الكل" },
-  { id: "perfume",    label: "عطور · PERFUME" },
-  { id: "sheglam",    label: "شيجلام · SHEGLAM" },
-  { id: "revolution", label: "ريفولوشن · Revolution" }
+  { id: "all",        label: "All" },
+  { id: "perfume",    label: "Perfume" },
+  { id: "sheglam",    label: "Sheglam" },
+  { id: "revolution", label: "Revolution" }
 ];
