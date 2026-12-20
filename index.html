@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Black Pink Beauty | Perfume &amp; Makeup</title>
 <meta name="description" content="Black Pink Beauty — high-end makeup and perfumes. Message us on WhatsApp at 01148045666.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#050505">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Black Pink Beauty">
-<meta property="og:description" content="High-end makeup and perfumes. Order on WhatsApp.">
+<meta property="og:description" content="Elegance has a scent. High-end makeup and perfumes — order on WhatsApp.">
 <meta property="og:locale" content="en_EG">
 <meta property="og:image" content="https://blackpink-beauty.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -16,516 +16,269 @@
 <meta property="og:image:alt" content="Black Pink Beauty">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Black Pink Beauty">
-<meta name="twitter:description" content="High-end makeup and perfumes. Order on WhatsApp.">
+<meta name="twitter:description" content="Elegance has a scent. High-end makeup and perfumes — order on WhatsApp.">
 <meta name="twitter:image" content="https://blackpink-beauty.pages.dev/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffffff'/%3E%3Ctext x='14' y='45' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23111114'%3EB%3C/text%3E%3Ctext x='34' y='45' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23ff3fa4'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='12.5' fill='none' stroke='%23c9a24a' stroke-opacity='.55'/%3E%3Ctext x='13' y='45' font-family='Georgia,serif' font-size='32' font-weight='600' fill='%23f0dca6'%3EB%3C/text%3E%3Ctext x='33' y='45' font-family='Georgia,serif' font-size='32' font-weight='600' fill='%23c9a24a'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
-<style>
-  :root{
-    --bg:#08080a;
-    --card:#141419;
-    --line:rgba(255,255,255,.10);
-    --pink:#ff3fa4;
-    --pink-2:#ff8ec9;
-    --pink-dim:rgba(255,63,164,.14);
-    --text:#f4f4f6;
-    --muted:#a3a3ad;
-    --radius:18px;
-    --wa:#25d366;
-    --display:'Playfair Display',Georgia,'Times New Roman',serif;
-    --sans:'Cairo',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.65;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-  /* ================= header ================= */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(8,8,10,.8);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .bar{display:flex;align-items:center;gap:12px;height:60px}
-
-  .logo{
-    position:relative;width:38px;height:38px;border-radius:50%;background:#fff;
-    display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;
-    font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:19px;letter-spacing:-1px;
-  }
-  .logo b{color:#111114}
-  .logo i{color:var(--pink);font-style:normal}
-  .logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
-
-  .brand{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-  .brand strong{font-family:var(--display);font-size:15px;letter-spacing:.18em;font-weight:700}
-  .brand span{font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-  .ig{
-    margin-left:auto;display:flex;align-items:center;gap:6px;
-    border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;color:#e9e9ee;
-  }
-  .ig svg{width:15px;height:15px;flex:0 0 auto}
-
-  /* ================= hero ================= */
-  .hero{
-    position:relative;overflow:hidden;isolation:isolate;
-    padding:46px 0 40px;
-    background:linear-gradient(180deg,#0d0d11,#08080a 78%);
-  }
-  .blob{position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform}
-  .blob-a{
-    width:120vmax;height:120vmax;left:-40vmax;top:-70vmax;
-    background:radial-gradient(circle at 50% 50%,rgba(255,63,164,.34),rgba(255,63,164,.10) 42%,transparent 68%);
-    animation:drift 22s ease-in-out infinite alternate;
-  }
-  .blob-b{
-    width:90vmax;height:90vmax;right:-45vmax;bottom:-55vmax;
-    background:radial-gradient(circle at 50% 50%,rgba(255,63,164,.22),transparent 64%);
-    animation:drift2 28s ease-in-out infinite alternate;
-  }
-  .spark{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:var(--pink-2);opacity:.5;animation:float 14s linear infinite}
-  .spark:nth-child(2){left:18%;top:26%;animation-duration:17s;animation-delay:-4s}
-  .spark:nth-child(3){left:72%;top:18%;animation-duration:13s;animation-delay:-7s;opacity:.35}
-  .spark:nth-child(4){left:84%;top:52%;animation-duration:19s;animation-delay:-2s;opacity:.3}
-  .spark:nth-child(5){left:34%;top:62%;animation-duration:16s;animation-delay:-9s;opacity:.25}
-  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vw,4vh,0) scale(1.08)}}
-  @keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-7vw,-5vh,0) scale(1)}}
-  @keyframes float{0%{transform:translateY(0);opacity:.15}50%{opacity:.55}100%{transform:translateY(-40px);opacity:0}}
-
-  .mark{
-    position:relative;width:96px;height:96px;border-radius:50%;background:#fff;
-    display:flex;align-items:center;justify-content:center;overflow:hidden;
-    font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:44px;letter-spacing:-2px;
-    box-shadow:0 0 0 1px rgba(255,255,255,.5),0 22px 60px -22px rgba(255,63,164,.95);
-    animation:markIn 900ms cubic-bezier(.2,.8,.2,1) both;
-  }
-  .mark b{color:#111114}
-  .mark i{color:var(--pink);font-style:normal}
-  .mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
-  @keyframes markIn{
-    0%{opacity:0;transform:scale(.55) rotate(-14deg)}
-    60%{opacity:1;transform:scale(1.06) rotate(2deg)}
-    100%{opacity:1;transform:none}
-  }
-  .ring{
-    position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,63,164,.45);
-    animation:ring 3.4s ease-out infinite;
-  }
-  @keyframes ring{0%{transform:scale(.9);opacity:.7}70%{transform:scale(1.22);opacity:0}100%{opacity:0}}
-  .mark-wrap{position:relative;display:inline-block;margin-bottom:22px}
-
-  .pill{
-    display:inline-flex;align-items:center;gap:7px;
-    border:1px solid rgba(255,63,164,.45);background:var(--pink-dim);
-    color:var(--pink-2);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    padding:5px 12px;border-radius:999px;
-  }
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-  .wordmark{
-    display:inline-flex;flex-wrap:wrap;gap:.42em;
-    font-family:Georgia,'Times New Roman',serif;
-    font-size:12px;letter-spacing:.34em;color:var(--pink-2);
-    text-transform:uppercase;margin:16px 0 14px;
-  }
-  .wordmark span{display:inline-block;animation:riseIn .7s cubic-bezier(.2,.8,.2,1) both}
-  .wordmark span:nth-child(1){animation-delay:.45s}
-  .wordmark span:nth-child(2){animation-delay:.55s}
-  .wordmark span:nth-child(3){animation-delay:.65s}
-  @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-
-  h1{
-    margin:0 0 8px;
-    font-family:var(--display);
-    font-size:clamp(38px,11.5vw,58px);
-    line-height:1.04;letter-spacing:-.01em;font-weight:700;
-    animation:riseIn .8s cubic-bezier(.2,.8,.2,1) .5s both;
-  }
-  h1 .pink{color:var(--pink)}
-  .tag{font-size:16.5px;color:#dedee4;margin:0;font-weight:600;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) .62s both}
-  .tag small{display:block;font-size:14px;color:var(--muted);font-weight:400;margin-top:4px;letter-spacing:.01em}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;animation:riseIn .8s cubic-bezier(.2,.8,.2,1) .74s both}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    border-radius:14px;padding:14px 20px;font-weight:700;font-size:15px;letter-spacing:.01em;
-    border:1px solid transparent;transition:transform .14s ease,box-shadow .2s ease;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn-wa{background:var(--wa);color:#04240f;box-shadow:0 10px 26px -10px rgba(37,211,102,.7)}
-  .btn-wa svg{width:19px;height:19px}
-  .btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:#eee}
-
-  /* ================= brand marquee ================= */
-  .marquee{
-    overflow:hidden;border-block:1px solid var(--line);
-    background:linear-gradient(90deg,rgba(255,63,164,.06),rgba(8,8,10,0) 30%,rgba(8,8,10,0) 70%,rgba(255,63,164,.06));
-    padding:11px 0;
-  }
-  .marquee-track{
-    display:flex;width:max-content;align-items:center;
-    animation:slide 26s linear infinite;
-    will-change:transform;
-  }
-  .marquee:hover .marquee-track{animation-play-state:paused}
-  .marquee span{
-    font-family:Georgia,'Times New Roman',serif;font-size:12.5px;letter-spacing:.34em;
-    text-transform:uppercase;color:#e6e6ee;padding:0 18px;white-space:nowrap;
-  }
-  .marquee .sep{color:var(--pink);letter-spacing:0;padding:0;font-size:10px}
-  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  /* ================= chips ================= */
-  .chips{
-    display:flex;gap:9px;overflow-x:auto;padding:18px 18px 4px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
-  }
-  .chips::-webkit-scrollbar{display:none}
-  .chip{
-    flex:0 0 auto;border:1px solid var(--line);background:var(--card);
-    color:#d9d9e0;border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;
-    font-family:inherit;cursor:pointer;white-space:nowrap;
-    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease;
-  }
-  .chip:active{transform:scale(.97)}
-  .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#16000c}
-  /* keep all four chips on one row on small phones instead of clipping the last one */
-  @media (max-width:430px){
-    .chips{gap:8px;padding-left:16px;padding-right:16px}
-    .chip{padding:8px 12px;font-size:12px}
-  }
-
-  /* ================= sections ================= */
-  section{padding:6px 0 30px}
-  .sec-head{display:flex;align-items:baseline;gap:10px;margin:6px 0 14px}
-  .sec-head h2{font-family:var(--display);font-size:22px;margin:0;font-weight:700;letter-spacing:.01em}
-  .sec-head .en{font-family:Georgia,serif;font-size:10.5px;letter-spacing:.3em;color:var(--pink-2);text-transform:uppercase}
-
-  .soon{display:flex;align-items:center;gap:10px;margin:0;padding:18px 2px 6px;color:#9b9ba6;font-size:13px;letter-spacing:.02em}
-  .soon .ln{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,63,164,.35),transparent)}
-
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;display:flex;flex-direction:column;
-    transition:transform .25s ease,border-color .25s ease;
-  }
-  .card:active{transform:scale(.985)}
-  .card .media{aspect-ratio:1/1;background:#1b1b21;overflow:hidden}
-  .card .media img{width:100%;height:100%;object-fit:cover}
-  .card-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
-  .cat{font-size:9.5px;letter-spacing:.18em;color:var(--pink-2);font-weight:800;text-transform:uppercase}
-  .pname{font-size:13.5px;font-weight:700;color:#e7e7ec}
-  .pprice{font-size:12.5px;color:#cfcfd8;font-weight:600}
-  .ask{
-    margin-top:9px;display:flex;align-items:center;justify-content:center;gap:7px;
-    border-radius:11px;padding:9px 10px;font-size:12px;font-weight:800;letter-spacing:.04em;
-    background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:#8bf0b4;
-  }
-  .ask svg{width:14px;height:14px}
-
-  /* ================= store ================= */
-  .store{
-    background:linear-gradient(180deg,#101014,#0b0b0e);
-    border:1px solid var(--line);border-radius:22px;padding:20px 18px;
-  }
-  .row{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
-  .row:last-child{border-bottom:0;padding-bottom:0}
-  .row .ic{
-    width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
-    background:var(--pink-dim);color:var(--pink-2);
-  }
-  .row .ic svg{width:17px;height:17px}
-  .row .k{font-size:10.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
-  .row .v{font-size:14.5px;font-weight:700;color:#f1f1f5;word-break:break-word}
-  .row .v a{color:#f1f1f5}
-  .row .v a:after{content:" \2197";color:var(--pink-2);font-size:11px}
-
-  footer{padding:26px 0 108px;text-align:center;color:#7c7c86;font-size:11.5px;line-height:1.8}
-  footer .fm{font-family:Georgia,serif;letter-spacing:.34em;color:var(--pink-2);font-size:10.5px;margin-bottom:6px}
-
-  /* ================= sticky whatsapp bar ================= */
-  .sticky-cta{
-    position:fixed;left:0;right:0;bottom:0;z-index:60;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,rgba(8,8,10,0),rgba(8,8,10,.92) 38%);
-    transform:translateY(115%);
-    transition:transform .35s cubic-bezier(.2,.8,.2,1);
-    pointer-events:none;
-  }
-  .sticky-cta.show{transform:none;pointer-events:auto}
-  .sticky-cta a{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    max-width:760px;margin:0 auto;
-    background:var(--wa);color:#04240f;font-weight:800;font-size:15px;
-    padding:14px 18px;border-radius:16px;
-    box-shadow:0 14px 34px -12px rgba(37,211,102,.85);
-  }
-  .sticky-cta svg{width:20px;height:20px;flex:0 0 auto}
-  .sticky-cta em{font-style:normal;opacity:.75;font-weight:700;font-size:13px}
-
-  /* ================= scroll reveals ================= */
-  .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1)}
-  .js .reveal.in{opacity:1;transform:none}
-  .js .reveal.d1{transition-delay:.08s}
-  .js .reveal.d2{transition-delay:.16s}
-
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*:before,*:after{animation:none !important;transition:none !important}
-    .js .reveal{opacity:1;transform:none}
-    .sticky-cta{transform:none;pointer-events:auto}
-  }
-</style>
 </head>
 <body>
 
-<header>
-  <div class="wrap bar">
-    <div class="logo" aria-hidden="true">
-      <img src="logo.png" alt="" onerror="this.remove()">
-      <b>B</b><i>P</i>
-    </div>
-    <div class="brand">
-      <strong>BLACK PINK</strong>
-      <span>Beauty · Perfume &amp; Makeup</span>
-    </div>
-    <a class="ig" href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>
-      Instagram
+<!-- ================= header ================= -->
+<header class="site-header" id="header">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html" aria-label="Black Pink Beauty — home">
+      <span class="mono" aria-hidden="true"><b>B</b><i>P</i></span>
+      <span class="word gold-text">Black Pink Beauty<span class="sub">Perfume &amp; Makeup</span></span>
     </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#collection">Collection</a>
+      <a href="#scent">Find your scent</a>
+      <a href="#story">The scent story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" id="igTop" href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
-<div class="hero">
-  <div class="blob blob-a" aria-hidden="true"></div>
-  <div class="blob blob-b" aria-hidden="true"></div>
-  <span class="spark" aria-hidden="true"></span>
-  <span class="spark" aria-hidden="true"></span>
-  <span class="spark" aria-hidden="true"></span>
-  <span class="spark" aria-hidden="true"></span>
-
-  <div class="wrap">
-    <div class="mark-wrap">
-      <div class="ring" aria-hidden="true"></div>
-      <div class="mark" aria-hidden="true">
-        <img src="logo.png" alt="" onerror="this.remove()">
-        <b>B</b><i>P</i>
-      </div>
-    </div>
-
-    <div><span class="pill"><span class="dot"></span> Perfume &amp; Makeup</span></div>
-
-    <div class="wordmark" aria-hidden="true"><span>Black</span> <span>Pink</span> <span>Beauty</span></div>
-    <h1>Black <span class="pink">Pink</span> Beauty</h1>
-    <p class="tag">Your luxury beauty destination
-      <small>High-end makeup &amp; perfumes &mdash; original products only</small>
-    </p>
-
-    <div class="cta">
-      <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
-        Order on WhatsApp
-      </a>
-      <a class="btn btn-ghost" href="#store">Get in touch</a>
-    </div>
-  </div>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Close menu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <a href="#collection">Collection</a>
+  <a href="#scent">Find your scent</a>
+  <a href="#story">The scent story</a>
+  <a href="#contact">Contact</a>
+  <div class="m-foot">WhatsApp 01148045666</div>
 </div>
-
-<div class="marquee" aria-label="Brands we carry">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>Perfume</span><span class="sep">&#10022;</span><span>Sheglam</span><span class="sep">&#10022;</span><span>Revolution</span><span class="sep">&#10022;</span>
-  </div>
-</div>
-
-<div class="chips" id="chips" role="group" aria-label="Store categories"></div>
 
 <main>
-  <section id="products">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Products</h2>
-        <span class="en">The Collection</span>
+<!-- ================= hero ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="eyebrow hero-eyebrow reveal">Black Pink Beauty</div>
+      <h1 class="reveal d1">Elegance<br>has a <em class="gold-text">scent.</em></h1>
+      <p class="lede reveal d2">Discover your signature fragrance.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-gold" href="#collection">Explore collection</a>
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
+          Order on WhatsApp
+        </a>
       </div>
-      <div id="productsBody" class="reveal d1"></div>
+      <div class="hero-meta reveal d3">
+        <span>Perfume</span><i></i><span>Sheglam</span><i></i><span>Revolution</span>
+      </div>
     </div>
-  </section>
 
-  <section id="store">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Get in touch</h2>
-        <span class="en">Contact</span>
+    <div class="hero-stage reveal" id="heroStage">
+      <div class="stage" id="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="bottle-fallback" aria-hidden="true">
+          <!-- code-drawn bottle: the static face of the hero, and the permanent
+               fallback for devices without WebGL or with reduced motion -->
+          <svg class="bottle-svg" viewBox="0 0 220 420" role="img" aria-label="Perfume bottle">
+            <defs>
+              <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3a3327" stop-opacity=".95"/>
+                <stop offset=".28" stop-color="#15130f"/>
+                <stop offset=".62" stop-color="#0b0a08"/>
+                <stop offset="1" stop-color="#2b2519"/>
+              </linearGradient>
+              <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8d6f2c"/>
+                <stop offset=".3" stop-color="#e6cd8d"/>
+                <stop offset=".52" stop-color="#fbf0cf"/>
+                <stop offset=".74" stop-color="#c9a24a"/>
+                <stop offset="1" stop-color="#8a6c2b"/>
+              </linearGradient>
+              <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+                <stop offset=".45" stop-color="#ffffff" stop-opacity=".05"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#c9a24a" stop-opacity=".30"/>
+                <stop offset="1" stop-color="#c9a24a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="110" cy="392" rx="86" ry="16" fill="url(#floor)"/>
+            <g>
+              <rect x="70" y="34" width="80" height="34" rx="7" fill="url(#goldG)"/>
+              <rect x="76" y="40" width="68" height="6" rx="3" fill="#fff" opacity=".35"/>
+              <rect x="98" y="66" width="24" height="24" fill="url(#goldG)" opacity=".9"/>
+              <rect x="46" y="86" width="128" height="12" rx="6" fill="url(#goldG)"/>
+              <path d="M52 98h116v226a34 34 0 0 1-34 34H86a34 34 0 0 1-34-34V98z" fill="url(#glass)" stroke="#c9a24a" stroke-opacity=".45" stroke-width="1.2"/>
+              <path d="M52 98h116v226a34 34 0 0 1-34 34H86a34 34 0 0 1-34-34V98z" fill="none" stroke="#f0dca6" stroke-opacity=".22" stroke-width=".8"/>
+              <path d="M64 108h22v206a16 16 0 0 1-16 16h-6z" fill="url(#shine)" opacity=".5"/>
+              <rect x="82" y="196" width="56" height="66" rx="4" fill="#0a0908" stroke="#c9a24a" stroke-opacity=".55" stroke-width="1"/>
+              <text x="110" y="226" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="3" fill="#f0dca6">BP</text>
+              <text x="110" y="244" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="6.5" letter-spacing="2.6" fill="#c9a24a">BEAUTY</text>
+            </g>
+          </svg>
+        </div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
       </div>
-      <div class="store reveal d1">
-        <div class="row">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 3h3l1.6 4-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 4 1.6v3A2.6 2.6 0 0 1 17.4 19C10.5 18.6 5.4 13.5 5 6.6A2.6 2.6 0 0 1 6.6 3z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= marquee ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Perfume</span><span class="sep">◆</span><span>Sheglam</span><span class="sep">◆</span><span>Revolution</span><span class="sep">◆</span><span>Black Pink Beauty</span><span class="sep">◆</span>
+  </div>
+</div>
+
+<!-- ================= collection ================= -->
+<section class="sec" id="collection">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The collection</span>
+      <h2>Pieces chosen for <em class="gold-text">presence</em></h2>
+      <p>Perfume first, with makeup from Sheglam and Revolution. Every order goes straight to us on WhatsApp.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter the collection"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <div class="glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6v3l2 3v9a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V9l2-3z"/><path d="M7 12h10"/></svg>
+      </div>
+      <h3>Products coming soon</h3>
+      <p>The first pieces are on their way. Ask us on WhatsApp and we will tell you what has just arrived.</p>
+      <a class="btn btn-wa" id="emptyWa" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
+        Ask on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= scent quiz ================= -->
+<section class="sec quiz" id="scent">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The scent finder</span>
+      <h2>Find your <em class="gold-text">signature scent</em></h2>
+      <p>Choose the mood you want to leave behind. We will show the pieces that match it.</p>
+    </div>
+    <div class="quiz-shell reveal d1">
+      <div class="quiz-grid" id="quizGrid" role="group" aria-label="Choose a personality"></div>
+      <div class="quiz-result" id="quizResult" aria-live="polite">
+        <p class="quiz-note">Pick a mood to see its match.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= story ================= -->
+<section class="sec story" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The scent story</span>
+      <h2>Notes we return <em class="gold-text">to</em></h2>
+      <p>Rose, vanilla, musk, amber, oud — the materials that shape a fragrance from its first breath to its last trace on skin.</p>
+    </div>
+    <div class="notes" id="notes">
+      <article class="note reveal">
+        <span class="orb" style="background:radial-gradient(circle,#e59fb0,#8d3f52 65%,transparent 72%)"></span>
+        <svg class="glyph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21c4-3.4 6-6.6 6-9.6A6 6 0 0 0 6 11.4C6 14.4 8 17.6 12 21z"/><path d="M12 21V9"/><path d="M12 13c1.8-.6 3-1.9 3.4-3.8"/></svg>
+        <h3>Rose</h3><span>Petal &middot; first light</span>
+      </article>
+      <article class="note reveal d1">
+        <span class="orb" style="background:radial-gradient(circle,#e8cf9a,#9a7630 65%,transparent 72%)"></span>
+        <svg class="glyph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3c3 4 5 6.6 5 9.6a5 5 0 0 1-10 0C7 9.6 9 7 12 3z"/><path d="M12 17v4"/></svg>
+        <h3>Vanilla</h3><span>Warm &middot; sweet</span>
+      </article>
+      <article class="note reveal d2">
+        <span class="orb" style="background:radial-gradient(circle,#dcd6cd,#6f6a60 65%,transparent 72%)"></span>
+        <svg class="glyph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+        <h3>Musk</h3><span>Skin &middot; quiet</span>
+      </article>
+      <article class="note reveal d3">
+        <span class="orb" style="background:radial-gradient(circle,#e0b478,#7d4a1c 65%,transparent 72%)"></span>
+        <svg class="glyph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l2.2 6.1L20 10l-5.2 2.4L12 19l-2.8-6.6L4 10l5.8-1.9z"/></svg>
+        <h3>Amber</h3><span>Resin &middot; golden</span>
+      </article>
+      <article class="note reveal d3">
+        <span class="orb" style="background:radial-gradient(circle,#b79a6b,#3f2c17 65%,transparent 72%)"></span>
+        <svg class="glyph-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 20c0-6 3-11 6-13 3 2 6 7 6 13"/><path d="M6 20h12"/><path d="M12 7V3"/></svg>
+        <h3>Oud</h3><span>Wood &middot; smoke</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= contact ================= -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Talk to <em class="gold-text">us</em></h2>
+    </div>
+    <div class="contact-shell reveal d1">
+      <div class="c-rows">
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg></div>
           <div>
             <div class="k">Phone / WhatsApp</div>
-            <div class="v"><a href="https://wa.me/201148045666" target="_blank" rel="noopener">01148045666</a></div>
+            <div class="v"><a id="contactWa" href="#" target="_blank" rel="noopener">01148045666</a></div>
           </div>
         </div>
-        <div class="row">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></div>
           <div>
             <div class="k">Instagram</div>
-            <div class="v"><a href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener">@blackpinkstore2</a></div>
+            <div class="v"><a id="contactIg" href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener">@blackpinkstore2</a></div>
           </div>
         </div>
-        <div class="row">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
+        <div class="c-row">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg></div>
           <div>
             <div class="k">Opening hours</div>
-            <div class="v">Message us on WhatsApp for current hours</div>
+            <div class="v note-sm">Message us on WhatsApp for current hours</div>
           </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="fm">BLACK PINK BEAUTY</div>
-  Black Pink Beauty<br>
-  Prices and photos are updated by the store.
+  <div class="wrap">
+    <div class="f-word gold-text">Black Pink Beauty</div>
+    <div class="f-links">
+      <a href="#collection">Collection</a>
+      <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/blackpinkstore2/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="f-fine">Prices and photos are updated by the store.</div>
+  </div>
 </footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <a href="#" id="barWa" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
-    <b>Order on WhatsApp</b> <em>01148045666</em>
+  <a id="barWa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>
+    Order on WhatsApp <span id="barNum">01148045666</span>
   </a>
 </div>
 
-<!-- Product data lives in products.js: edit that one file to add items -->
 <script src="products.js"></script>
-<script>
-(function () {
-  var WA_NUMBER = "201148045666";
-  var wa = function (msg) { return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg); };
-
-  var PRODUCTS = Array.isArray(window.BP_PRODUCTS) ? window.BP_PRODUCTS : [];
-  var CATS = (Array.isArray(window.BP_CATS) && window.BP_CATS.length)
-    ? window.BP_CATS
-    : [{ id: "all", label: "All" }];
-
-  var HELLO = wa("Hello Black Pink Beauty, I would like to ask about what you have in store.");
-  ["heroWa", "barWa"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.href = HELLO;
-  });
-
-  /* seamless marquee: duplicate the strip */
-  var track = document.getElementById("marqueeTrack");
-  if (track) {
-    var copy = track.innerHTML;
-    track.innerHTML = copy + '<span aria-hidden="true" style="display:contents">' + copy + "</span>";
-  }
-
-  /* category chips */
-  var chipsEl = document.getElementById("chips");
-  var active = "all";
-
-  CATS.forEach(function (c) {
-    var b = document.createElement("button");
-    b.className = "chip";
-    b.type = "button";
-    b.textContent = c.label;
-    b.setAttribute("aria-pressed", String(c.id === active));
-    b.addEventListener("click", function () {
-      active = c.id;
-      Array.prototype.forEach.call(chipsEl.children, function (x) { x.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", "true");
-      render();
-    });
-    chipsEl.appendChild(b);
-  });
-
-  /* products */
-  var bodyEl = document.getElementById("productsBody");
-
-  function card(p) {
-    var el = document.createElement("article");
-    el.className = "card";
-    var catLabel = (CATS.filter(function (c) { return c.id === p.cat; })[0] || {}).label || "";
-    var msg = wa("Hello Black Pink Beauty, I would like to ask about: " + p.name);
-    el.innerHTML =
-      '<div class="media">' + (p.img ? '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" decoding="async">' : "") + "</div>" +
-      '<div class="card-body">' +
-        '<div class="cat">' + catLabel + "</div>" +
-        '<div class="pname">' + p.name + "</div>" +
-        '<div class="pprice">' + (p.price || "") + "</div>" +
-        '<a class="ask" target="_blank" rel="noopener" href="' + msg + '">' +
-          '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.3c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3C4.2 15 3.8 13.5 3.8 12 3.8 7.5 7.5 3.8 12 3.8s8.2 3.7 8.2 8.2-3.7 8.2-8.2 8.2z"/></svg>' +
-          "Ask on WhatsApp</a>" +
-      "</div>";
-    return el;
-  }
-
-  function render() {
-    var list = PRODUCTS.filter(function (p) { return active === "all" || p.cat === active; });
-
-    if (!PRODUCTS.length) {
-      bodyEl.innerHTML = '<p class="soon"><span class="ln"></span><span>Products coming soon</span><span class="ln"></span></p>';
-      return;
-    }
-    if (!list.length) {
-      bodyEl.innerHTML = '<p class="soon"><span class="ln"></span><span>Nothing in this category yet</span><span class="ln"></span></p>';
-      return;
-    }
-    var grid = document.createElement("div");
-    grid.className = "grid";
-    list.forEach(function (p) { grid.appendChild(card(p)); });
-    bodyEl.innerHTML = "";
-    bodyEl.appendChild(grid);
-  }
-  render();
-
-  /* scroll reveals */
-  var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  /* sticky CTA after the hero */
-  var bar = document.getElementById("stickyCta");
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(function () {
-      var y = window.pageYOffset || document.documentElement.scrollTop;
-      if (bar) bar.classList.toggle("show", y > 260);
-      ticking = false;
-    });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-})();
-</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script>window.addEventListener("load",function(){if(!window.gsap){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js";document.head.appendChild(s);}});</script>
+<script src="app.js" defer></script>
+<script src="hero3d.js" defer></script>
 </body>
 </html>
