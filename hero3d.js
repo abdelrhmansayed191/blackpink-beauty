@@ -13,7 +13,8 @@
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var conn = navigator.connection || {};
-  var lowEnd =
+  /* a lighter device gets a cheaper scene, never a still image */
+  var lowPower =
     conn.saveData === true ||
     (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2) ||
     (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 2);
@@ -25,9 +26,10 @@
     } catch (e) { return false; }
   }
 
-  /* ?3d=1 forces the scene on a device the guard would otherwise spare */
-  var force = /(\?|&)3d=1/.test(window.location.search);
-  if ((reduced && !force) || (lowEnd && !force) || !webglOK()) return; // static bottle stays, no cost
+  /* the static SVG bottle is only for a browser that genuinely cannot draw WebGL,
+     or for an explicit ?3d=0 opt-out */
+  var off = /(\?|&)3d=0/.test(window.location.search);
+  if (off || !webglOK()) return;
 
   /* ---------- load Three.js only when the page is idle ---------- */
   function idle(fn) {
@@ -58,7 +60,9 @@
   /* ============================================================ */
   function build(THREE) {
     var renderer, scene, camera, bottle, smoke, particles, clock;
-    var running = true, visible = true, raf = 0;
+    var running = true, visible = true, raf = 0, elapsed = 0;
+    var spin = reduced ? 0.06 : 0.19;   /* reduced motion: the same turn, far slower */
+    var drift = !reduced;
     var pointer = { x: 0, y: 0 }, pointerTarget = { x: 0, y: 0 };
 
     try {
@@ -67,7 +71,7 @@
       });
     } catch (e) { return; }
 
-    var maxDpr = window.innerWidth < 700 ? 1.5 : 1.75;
+    var maxDpr = lowPower ? 1 : (window.innerWidth < 700 ? 1.5 : 1.75);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -208,19 +212,23 @@
       var c = document.createElement("canvas");
       c.width = 512; c.height = 512;
       var x = c.getContext("2d");
-      x.fillStyle = "#0a0908"; x.fillRect(0, 0, 512, 512);
-      x.strokeStyle = "rgba(201,162,74,.75)"; x.lineWidth = 4;
-      x.strokeRect(18, 18, 476, 476);
+      /* transparent plate: only the gold frame and lettering, so the label
+         never reads as a dark bar when the bottle turns edge-on */
+      x.clearRect(0, 0, 512, 512);
+      x.strokeStyle = "rgba(224,190,110,.95)"; x.lineWidth = 7;
+      x.strokeRect(20, 20, 472, 472);
+      x.strokeStyle = "rgba(201,162,74,.55)"; x.lineWidth = 2;
+      x.strokeRect(42, 42, 428, 428);
       x.textAlign = "center";
-      x.fillStyle = "#f0dca6";
+      x.fillStyle = "#f6e6bb";
       x.font = "600 150px Georgia, 'Times New Roman', serif";
       x.fillText("BP", 256, 250);
-      x.fillStyle = "#c9a24a";
+      x.fillStyle = "#e0be6e";
       x.font = "500 26px Helvetica, Arial, sans-serif";
       x.letterSpacing = "10px";
       x.fillText("BEAUTY", 256, 306);
-      x.fillStyle = "rgba(201,162,74,.85)";
-      x.fillRect(196, 340, 120, 2);
+      x.fillStyle = "rgba(224,190,110,.85)";
+      x.fillRect(196, 340, 120, 3);
       var tex = new THREE.CanvasTexture(c);
       tex.encoding = THREE.sRGBEncoding;
       tex.anisotropy = 4;
@@ -228,7 +236,7 @@
     }
     var label = new THREE.Mesh(
       new THREE.PlaneGeometry(0.86, 0.86),
-      new THREE.MeshBasicMaterial({ map: labelTexture(), transparent: true, opacity: 0.96 })
+      new THREE.MeshBasicMaterial({ map: labelTexture(), transparent: true, opacity: 1, depthWrite: false })
     );
     label.position.set(0, -0.30, BD / 2 + 0.072);
     bottle.add(label);
@@ -370,32 +378,35 @@
     function frame() {
       if (!running) return;
       raf = window.requestAnimationFrame(frame);
-      var t = clock.getElapsedTime();
+      var dt = clock.getDelta();
+      if (dt > 0.12) dt = 0.12;                            /* ignore long gaps (tab switch, jank) */
+      elapsed += dt;
+      var t = elapsed;
 
-      bottle.rotation.y = -0.22 + t * 0.19;               /* slow full turn, starts facing the camera */
+      bottle.rotation.y = -0.22 + t * spin;                /* continuous turn, starts facing the camera */
       pointer.x += (pointerTarget.x - pointer.x) * 0.05;
       pointer.y += (pointerTarget.y - pointer.y) * 0.05;
       bottle.rotation.x = -0.06 + pointer.y * 0.06;
       bottle.position.x = pointer.x * 0.16;
-      bottle.position.y = Math.sin(t * 0.7) * 0.045;
+      bottle.position.y = drift ? Math.sin(t * 0.7) * 0.045 : 0;
 
       smokeUniforms.uTime.value = t;
 
       var arr = pGeo.attributes.position.array;
-      for (var j = 0; j < COUNT; j++) {
+      for (var j = 0; drift && j < COUNT; j++) {
         arr[j * 3 + 1] += 0.0016 + (seed[j] % 0.4) * 0.0022;
         if (arr[j * 3 + 1] > 2.9) arr[j * 3 + 1] = -2.9;
         arr[j * 3] += Math.sin(t * 0.5 + seed[j]) * 0.0009;
       }
-      pGeo.attributes.position.needsUpdate = true;
-      particles.rotation.y = t * 0.02;
+      pGeo.attributes.position.needsUpdate = drift;
+      particles.rotation.y = drift ? t * 0.02 : 0;
 
       renderer.render(scene, camera);
     }
     function start() {
       if (running) return;
       running = true;
-      clock.start();
+      clock.getDelta();                                    /* drop the idle gap, keep the phase */
       frame();
     }
     function stop() {
@@ -408,5 +419,9 @@
     stage.classList.add("live");
     running = false;
     start();
+
+    /* if the first intersection callback never arrives (some mobile browsers,
+       a stage measured before layout), make sure the scene is turning anyway */
+    window.setTimeout(function () { if (!running && !document.hidden) start(); }, 1500);
   }
 })();
