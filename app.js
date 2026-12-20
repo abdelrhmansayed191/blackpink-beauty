@@ -76,8 +76,13 @@
 
   /* ---------- reveals ---------- */
   var revealEls = [].slice.call(document.querySelectorAll(".reveal"));
+  function showAll() {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
   if (!reduced && "IntersectionObserver" in window) {
+    var ioFired = false;
     var io = new IntersectionObserver(function (entries) {
+      ioFired = true;
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("in");
@@ -85,8 +90,11 @@
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     revealEls.forEach(function (el) { io.observe(el); });
+    /* some in-app webviews never deliver the first callback: never leave the
+       page's copy invisible */
+    window.setTimeout(function () { if (!ioFired) showAll(); }, 2200);
   } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+    showAll();
   }
 
   /* ---------- gentle parallax on the hero stage and the note orbs ---------- */

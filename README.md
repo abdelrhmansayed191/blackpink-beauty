@@ -13,7 +13,7 @@ WhatsApp; there is no cart and no online payment.
 - `products.js` — the only data file the site reads. Edit this to add products.
 - `styles.css` — all styling (dark luxury, gold accents, mobile first).
 - `app.js` — gallery, filters, quiz, menu, reveal-on-scroll.
-- `hero3d.js` — Three.js hero (bottle, gold smoke, particles). Falls back to a static SVG when WebGL is genuinely unavailable; `?3d=0` forces the fallback.
+- `hero3d.js` — Three.js hero (bottle, gold smoke, particles) that turns on its own. When WebGL is missing, blocked (in-app webviews) or the scene fails, the code-drawn bottle keeps moving with a slow CSS 3D turn and drifting particles. `prefers-reduced-motion: reduce` shows the still bottle, with a pause/play control so a visitor can start or stop the motion. `?3d=0` forces the CSS bottle, `?debug=1` prints the active branch and the WebGL renderer string on the page.
 - `vendor/` — pinned three.js r149 and GSAP 3.12.5. The GitHub Pages mirror loads the same versions from jsDelivr instead, because the web uploader cannot take a folder.
 - `_headers`, `robots.txt`, `og.png` — Cloudflare headers, robots, social image.
 

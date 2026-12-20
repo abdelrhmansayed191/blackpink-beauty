@@ -1,8 +1,10 @@
 /* ============================================================
    BLACK PINK BEAUTY — hero bottle, modelled in code with Three.js
    Loads lazily after first paint, pauses off-screen and in
-   background tabs, and leaves the static SVG bottle in place on
-   anything that cannot carry the scene.
+   background tabs. The hero is never a dead image: if WebGL is
+   missing, blocked (in-app webviews) or the scene fails, the
+   code-drawn bottle keeps turning with a slow CSS 3D rotateY and
+   drifting particles. ?debug=1 prints the active branch on screen.
    ============================================================ */
 (function () {
   "use strict";
@@ -11,25 +13,153 @@
   var canvas = document.getElementById("heroCanvas");
   if (!stage || !canvas) return;
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reduced = reduceMQ.matches;
   var conn = navigator.connection || {};
+  var debug = /[?&]debug=1/.test(window.location.search);
+  var off = /[?&]3d=0/.test(window.location.search);
+
   /* a lighter device gets a cheaper scene, never a still image */
   var lowPower =
     conn.saveData === true ||
     (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2) ||
     (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 2);
 
-  function webglOK() {
+  function webglInfo() {
+    var info = { ok: false, renderer: "none" };
     try {
       var c = document.createElement("canvas");
-      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
-    } catch (e) { return false; }
+      var gl = window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl"));
+      if (!gl) return info;
+      info.ok = true;
+      info.renderer = "unknown";
+      try {
+        var ext = gl.getExtension("WEBGL_debug_renderer_info");
+        info.renderer = ext
+          ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || "unknown")
+          : String(gl.getParameter(gl.RENDERER) || "unknown");
+      } catch (e) { info.renderer = "hidden"; }
+      return info;
+    } catch (e) { return info; }
+  }
+  var gpu = webglInfo();
+  var softGPU = /swiftshader|software|llvmpipe|basic render|angle \(google/i.test(gpu.renderer);
+
+  /* ---------- what the hero is doing right now ---------- */
+  var mode = "still";              /* 3d | css | still */
+  var paused = false;
+  var state = "off";               /* running | paused | offscreen | off */
+  var frames = 0;
+  var live = { t: 0, ry: 0 };
+  var hooks = { start: null, stop: null };
+  var motionBtn = document.getElementById("heroMotion");
+
+  function setMode(next) {
+    mode = next;
+    stage.setAttribute("data-hero-mode", next);
+    if (next !== "3d") stage.classList.remove("live");
   }
 
-  /* the static SVG bottle is only for a browser that genuinely cannot draw WebGL,
-     or for an explicit ?3d=0 opt-out */
-  var off = /(\?|&)3d=0/.test(window.location.search);
-  if (off || !webglOK()) return;
+  function ensureParticles() {
+    if (stage.querySelector(".fb-particles")) return;
+    var d = document.createElement("div");
+    d.className = "fb-particles";
+    d.setAttribute("aria-hidden", "true");
+    stage.appendChild(d);
+  }
+
+  /* the CSS bottle: slow rotateY + drifting particles, used whenever the
+     3D scene cannot run. This is what keeps the hero alive in a webview
+     that blocks WebGL. */
+  function useCss(reason) {
+    ensureParticles();
+    setMode("css");
+    if (reason) stage.setAttribute("data-hero-reason", reason);
+    state = paused ? "paused" : "running";
+    reflectControl();
+    debugRender();
+  }
+
+  function reflectControl() {
+    if (!motionBtn) return;
+    stage.classList.add("motion-ready");
+    motionBtn.hidden = false;
+    motionBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+    motionBtn.setAttribute("aria-label", paused ? "Play hero animation" : "Pause hero animation");
+    motionBtn.setAttribute("title", paused ? "Play hero animation" : "Pause hero animation");
+  }
+
+  function setPaused(next) {
+    paused = next;
+    stage.classList.toggle("motion-paused", paused);
+    /* a visitor who asked for less motion can still start it by hand */
+    stage.classList.toggle("motion-play", !paused && reduceMQ.matches);
+    if (!paused && mode === "still") useCss("user-play");
+    if (!paused && mode === "css") state = "running";
+    if (hooks.stop && hooks.start) {
+      if (paused) hooks.stop(); else hooks.start();
+    }
+    if (paused) state = "paused";
+    reflectControl();
+    debugRender();
+  }
+
+  if (motionBtn) {
+    motionBtn.addEventListener("click", function () { setPaused(!paused); });
+  }
+
+  /* ---------- ?debug=1 : say which branch is live, on the page ---------- */
+  var dbgBox = null;
+  function debugRender() {
+    if (!debug) return;
+    if (!dbgBox) {
+      dbgBox = document.createElement("div");
+      dbgBox.className = "hero-debug";
+      dbgBox.setAttribute("role", "status");
+      document.body.appendChild(dbgBox);
+    }
+    dbgBox.textContent = [
+      "BPP hero debug",
+      "mode: " + mode + (paused ? " (paused)" : ""),
+      "state: " + state,
+      "webgl: " + (gpu.ok ? "ok" : "NO") + (gpu.ok ? (softGPU ? " \u00b7 software" : " \u00b7 hardware") : ""),
+      "renderer: " + gpu.renderer,
+      "reduced-motion: " + (reduced ? "yes" : "no") + " \u00b7 saveData: " + (conn.saveData ? "yes" : "no"),
+      "dpr: " + (window.devicePixelRatio || 1) + " \u00b7 viewport: " + window.innerWidth + "x" + window.innerHeight,
+      "t: " + live.t.toFixed(1) + "s \u00b7 frames: " + frames + " \u00b7 bottleY: " + live.ry.toFixed(2),
+      "reason: " + (stage.getAttribute("data-hero-reason") || "-")
+    ].join("\n");
+  }
+
+  /* ---------- pick the branch ---------- */
+  if (reduced) {
+    /* the visitor asked for less motion: nothing autoplays */
+    paused = true;
+    setMode("still");
+    stage.classList.add("motion-paused");
+    state = "paused";
+    reflectControl();
+    debugRender();
+  } else if (off) {
+    useCss("3d=0");
+  } else if (!gpu.ok) {
+    useCss("no-webgl");
+  } else {
+    setMode("3d");
+    state = "off";
+    reflectControl();
+  }
+  window.setInterval(debugRender, 400);
+
+  /* live-updating time for the CSS branch, so ?debug=1 proves it is alive */
+  if (debug) {
+    var cssT0 = Date.now();
+    window.setInterval(function () {
+      if (mode === "css") { live.t = (Date.now() - cssT0) / 1000; frames += 1; }
+    }, 400);
+  }
+
+  if (reduced) return;               /* no 3D, no CSS motion: the still bottle */
 
   /* ---------- load Three.js only when the page is idle ---------- */
   function idle(fn) {
@@ -43,33 +173,47 @@
     s.onerror = fail || function () { /* keep the SVG bottle */ };
     document.head.appendChild(s);
   }
+  function tryBuild(THREE) {
+    try {
+      build(THREE);
+    } catch (e) {
+      /* anything the scene throws leaves the CSS bottle turning */
+      stage.classList.remove("live");
+      useCss("scene-failed");
+    }
+  }
   function boot() {
-    if (window.THREE) return build(window.THREE);
+    if (window.THREE) return tryBuild(window.THREE);
     loadScript("vendor/three.min.js", function () {
-      if (window.THREE) build(window.THREE);
+      if (window.THREE) tryBuild(window.THREE); else useCss("three-missing");
     }, function () {
       /* local copy missing (mirror without vendor/): fall back to the same pinned version */
       loadScript("https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js", function () {
-        if (window.THREE) build(window.THREE);
+        if (window.THREE) tryBuild(window.THREE); else useCss("three-missing");
+      }, function () {
+        useCss("three-unreachable");
       });
     });
   }
-  if (document.readyState === "complete") idle(boot);
-  else window.addEventListener("load", function () { idle(boot); });
+  /* only the 3D branch loads three.js at all */
+  if (mode === "3d") {
+    if (document.readyState === "complete") idle(boot);
+    else window.addEventListener("load", function () { idle(boot); });
+  }
 
   /* ============================================================ */
   function build(THREE) {
     var renderer, scene, camera, bottle, smoke, particles, clock;
     var running = true, visible = true, raf = 0, elapsed = 0;
-    var spin = reduced ? 0.06 : 0.19;   /* reduced motion: the same turn, far slower */
-    var drift = !reduced;
+    var spin = 0.19;                    /* a full slow turn, on its own */
+    var drift = true;
     var pointer = { x: 0, y: 0 }, pointerTarget = { x: 0, y: 0 };
 
     try {
       renderer = new THREE.WebGLRenderer({
         canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance"
       });
-    } catch (e) { return; }
+    } catch (e) { useCss("webgl-init-failed"); return; }
 
     var maxDpr = lowPower ? 1 : (window.innerWidth < 700 ? 1.5 : 1.75);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
@@ -366,12 +510,21 @@
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         visible = entries[0].isIntersecting;
-        if (visible) start(); else stop();
+        if (visible) { if (!paused) start(); } else { stop(); state = "offscreen"; }
       }, { threshold: 0.02 }).observe(stage);
     }
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop(); else if (visible) start();
+      if (document.hidden) { stop(); state = "offscreen"; }
+      else if (visible && !paused) start();
     });
+
+    /* a lost context (backgrounded tab, driver reset) must not freeze the hero */
+    canvas.addEventListener("webglcontextlost", function (e) {
+      e.preventDefault();
+      stop();
+      stage.classList.remove("live");
+      useCss("context-lost");
+    }, false);
 
     clock = new THREE.Clock();
 
@@ -382,6 +535,8 @@
       if (dt > 0.12) dt = 0.12;                            /* ignore long gaps (tab switch, jank) */
       elapsed += dt;
       var t = elapsed;
+      live.t = t;
+      frames += 1;
 
       bottle.rotation.y = -0.22 + t * spin;                /* continuous turn, starts facing the camera */
       pointer.x += (pointerTarget.x - pointer.x) * 0.05;
@@ -389,6 +544,7 @@
       bottle.rotation.x = -0.06 + pointer.y * 0.06;
       bottle.position.x = pointer.x * 0.16;
       bottle.position.y = drift ? Math.sin(t * 0.7) * 0.045 : 0;
+      live.ry = bottle.rotation.y;
 
       smokeUniforms.uTime.value = t;
 
@@ -417,11 +573,18 @@
     /* first render, then reveal over the static bottle */
     renderer.render(scene, camera);
     stage.classList.add("live");
+    hooks.start = start;
+    hooks.stop = stop;
+    reflectControl();
     running = false;
-    start();
+    if (paused) { state = "paused"; reflectControl(); }
+    else { state = "running"; start(); }
+    debugRender();
 
     /* if the first intersection callback never arrives (some mobile browsers,
        a stage measured before layout), make sure the scene is turning anyway */
-    window.setTimeout(function () { if (!running && !document.hidden) start(); }, 1500);
+    window.setTimeout(function () {
+      if (!running && !paused && !document.hidden) start();
+    }, 1500);
   }
 })();
